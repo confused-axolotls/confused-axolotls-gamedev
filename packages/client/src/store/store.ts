@@ -7,8 +7,8 @@ import {
 import { combineReducers } from 'redux'
 import { configureStore } from '@reduxjs/toolkit'
 
-import friendsReducer from './slices/friendsSlice'
-import userReducer from './slices/userSlice'
+import friendsReducer from '../slices/friendsSlice'
+import userReducer from '../slices/userSlice'
 
 export const reducer = combineReducers({
   friends: friendsReducer,

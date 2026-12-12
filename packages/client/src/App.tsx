@@ -1,21 +1,15 @@
-import { useSelector } from './store'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { routes } from './router'
+import { UiKitProvider } from './components/UiKitProvider'
+import './index.scss'
 
-import { fetchUserThunk, selectUser } from './slices/userSlice'
+const router = createBrowserRouter(routes)
 
 const App = () => {
-  const user = useSelector(selectUser)
-
   return (
-    <div>
-      {user ? (
-        <div>
-          <p>{user.name}</p>
-          <p>{user.secondName}</p>
-        </div>
-      ) : (
-        <p>Пользователь не найден!</p>
-      )}
-    </div>
+    <UiKitProvider>
+      <RouterProvider router={router} />
+    </UiKitProvider>
   )
 }
 
