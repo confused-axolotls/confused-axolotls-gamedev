@@ -1,4 +1,4 @@
-import type { RootState, AppDispatch } from '../store'
+import type { RootState, AppDispatch } from '@/store'
 
 export type PageInitContext = {
   clientToken?: string
