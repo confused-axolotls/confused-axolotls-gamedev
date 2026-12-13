@@ -6,7 +6,9 @@ export default {
   testEnvironment: 'jsdom',
   testMatch: ['<rootDir>/src/**/*.test.{ts,tsx}'],
   moduleNameMapper: {
+    '\\.(svg|png|jpe?g|gif|webp)$': '<rootDir>/test/fileMock.cjs',
     '\\.(css|s[ac]ss)$': '<rootDir>/test/styleMock.cjs',
+    '^@/(.*)$': '<rootDir>/src/$1',
   },
   globals: {
     __EXTERNAL_SERVER_URL__: process.env.EXTERNAL_SERVER_URL,
