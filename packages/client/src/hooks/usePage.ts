@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { useDispatch, useStore } from '../store'
-import { PageInitArgs, PageInitContext } from '../routes'
+import { useDispatch, useStore } from '@/store'
+import { PageInitArgs, PageInitContext } from '@/router'
 
 const getCookie = (name: string) => {
   const matches = document.cookie.match(

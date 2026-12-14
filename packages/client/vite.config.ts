@@ -17,4 +17,9 @@ export default defineConfig({
     outDir: path.join(__dirname, 'dist/client'),
   },
   plugins: [react()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, 'src'),
+    },
+  },
 })
