@@ -1,11 +1,11 @@
 import classes from './styles.module.scss'
-import { Button } from 'antd'
+import { Info, OtherPages } from './sections'
 
 export const MainPage = () => {
   return (
-    <div className={classes.mainPage}>
-      <h1 className={classes.mainPage__title}>Проверка css-токенов (цвет)</h1>
-      <Button type="primary">Проверка подключения Ant Design (кнопка)</Button>
-    </div>
+    <main className={classes.mainPage}>
+      <Info />
+      <OtherPages />
+    </main>
   )
 }
