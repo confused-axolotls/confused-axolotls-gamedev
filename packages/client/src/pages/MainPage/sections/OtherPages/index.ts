@@ -1,0 +1,1 @@
+export { OtherPages } from './OtherPages'

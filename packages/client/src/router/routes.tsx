@@ -1,9 +1,10 @@
-import { RouteObject } from 'react-router-dom'
+import type { RouteObject } from 'react-router-dom'
+import { DefaultLayout } from '@/layouts/DefaultLayout'
 import { MainPage } from '@/pages/MainPage'
 
 export const routes: RouteObject[] = [
   {
-    path: '/',
-    Component: MainPage,
+    Component: DefaultLayout,
+    children: [{ index: true, Component: MainPage }],
   },
 ]
