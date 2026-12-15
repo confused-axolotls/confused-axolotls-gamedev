@@ -1,0 +1,151 @@
+.container {
+  width: 75%;
+  margin: 0 auto;
+}
+
+.userGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 1em;
+}
+
+.header {
+  &__eyebrow {
+    margin: 0;
+    margin-bottom: 0.5em;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  &__title {
+    margin: 0;
+    margin-bottom: 0.2em;
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--color-text);
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: var(--color-muted);
+  }
+}
+
+.userCard,
+.passwordCard {
+  margin-top: 1em;
+  padding: 1.5em;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+.userCard {
+  width: 50%;
+
+  &__info {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  &__name {
+    margin: 0;
+    margin-bottom: 0.2em;
+    font-size: 24px;
+  }
+
+  &__id {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  &__avatarButton {
+    padding: 0.5em;
+    margin: 0.5em 0;
+    font-size: 21px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-muted);
+    border-radius: 5px;
+  }
+
+  &__divider {
+    border: 1px solid var(--color-border);
+  }
+}
+
+.contacts {
+  &__title {
+    font-weight: bold;
+    font-size: 21px;
+    margin-bottom: 0.5em;
+  }
+
+  &__value {
+    margin: 0;
+    margin-bottom: 1em;
+  }
+
+  &__link {
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+}
+
+.darkMode {
+  display: flex;
+  justify-content: space-between;
+
+  &__label {
+    font-size: 21px;
+    margin-bottom: 0.5em;
+  }
+}
+
+.passwordCard {
+  width: 40%;
+
+  &__title {
+    margin: 0;
+    margin-bottom: 0.5em;
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--color-text);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-size: 21px;
+    margin-bottom: 0.2em;
+  }
+
+  &__input {
+    padding: 0.7em;
+    margin-bottom: 1em;
+    font-size: 18px;
+    border: 1px solid var(--color-muted);
+    border-radius: 10px;
+  }
+
+  &__saveButton {
+    padding: 0.5em;
+    width: fit-content;
+    font-size: 21px;
+    color: var(--color-surface);
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: 10px;
+  }
+}
