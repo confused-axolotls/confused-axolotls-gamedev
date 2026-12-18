@@ -49,7 +49,13 @@ export const UserInfoCard = () => {
 
       <Divider className={classes.userCard__divider} />
 
-      <Descriptions column={1} className={classes.contacts}>
+      <Descriptions
+        column={1}
+        className={classes.contacts}
+        classNames={{
+          label: classes.contacts__label,
+          content: classes.contacts__value,
+        }}>
         <Descriptions.Item
           label={<span className={classes.contacts__title}>Email</span>}
           className={classes.contacts__item}>
