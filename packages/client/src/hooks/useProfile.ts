@@ -2,14 +2,15 @@ import { useState } from 'react'
 import { userApi, PasswordData } from '@/api/userAPI'
 import { getAvatarUrl } from '@/api/http'
 
-export const useUpdateAvatar = () => {
+export const useProfile = () => {
   const [isAvatarLoading, setIsAvatarLoading] = useState(false)
+  const [isPasswordLoading, setIsPasswordLoading] = useState(false)
 
   const updateAvatar = async (file: File) => {
     const formData = new FormData()
     formData.append('avatar', file)
-
     setIsAvatarLoading(true)
+
     try {
       const updatedUser = await userApi.updateAvatar(formData)
       console.log('Аватар успешно обновлен')
@@ -22,14 +23,9 @@ export const useUpdateAvatar = () => {
     }
   }
 
-  return { updateAvatar, isAvatarLoading }
-}
-
-export const useUpdatePassword = () => {
-  const [isPasswordLoading, setIsPasswordLoading] = useState(false)
-
   const updatePassword = async (data: PasswordData) => {
     setIsPasswordLoading(true)
+
     try {
       await userApi.updatePassword(data)
       console.log('Пароль успешно изменен')
@@ -42,5 +38,10 @@ export const useUpdatePassword = () => {
     }
   }
 
-  return { updatePassword, isPasswordLoading }
+  return {
+    updateAvatar,
+    isAvatarLoading,
+    updatePassword,
+    isPasswordLoading,
+  }
 }

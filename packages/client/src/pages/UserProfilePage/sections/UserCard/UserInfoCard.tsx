@@ -2,15 +2,21 @@ import { useState } from 'react'
 import { Avatar, Button, Descriptions, Divider, Switch, Upload } from 'antd'
 import type { UploadProps } from 'antd'
 import classes from '../../UserProfilePage.module.scss'
-import { useUpdateAvatar } from '@/hooks/useUpdateProfile'
 import ProfileImg from '@/assets/icons/profile.svg'
 
-export const UserInfoCard = () => {
-  const { updateAvatar, isAvatarLoading } = useUpdateAvatar()
+interface UserInfoCardProps {
+  onUpdateAvatar: (file: File) => Promise<string | null>
+  isLoading: boolean
+}
+
+export const UserInfoCard = ({
+  onUpdateAvatar,
+  isLoading,
+}: UserInfoCardProps) => {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
 
   const handleBeforeUpload: UploadProps['beforeUpload'] = async file => {
-    const newAvatarUrl = await updateAvatar(file)
+    const newAvatarUrl = await onUpdateAvatar(file)
     if (newAvatarUrl) {
       setAvatarUrl(newAvatarUrl)
     }
@@ -39,11 +45,9 @@ export const UserInfoCard = () => {
         accept="image/jpeg,image/png,image/gif,image/webp"
         showUploadList={false}
         beforeUpload={handleBeforeUpload}
-        disabled={isAvatarLoading}>
-        <Button
-          loading={isAvatarLoading}
-          className={classes.userCard__avatarButton}>
-          {isAvatarLoading ? 'Загрузка...' : 'Изменить аватар'}
+        disabled={isLoading}>
+        <Button loading={isLoading} className={classes.userCard__avatarButton}>
+          {isLoading ? 'Загрузка...' : 'Изменить аватар'}
         </Button>
       </Upload>
 

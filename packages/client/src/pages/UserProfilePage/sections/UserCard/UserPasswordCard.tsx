@@ -1,18 +1,25 @@
 import { Button, Form, Input } from 'antd'
-import { useUpdatePassword } from '@/hooks/useUpdateProfile'
-import classes from '../../UserProfilePage.module.scss' // или .css
+import { PasswordData } from '@/api/userAPI'
+import classes from '../../UserProfilePage.module.scss'
 
 interface PasswordFormValues {
   oldPassword: string
   newPassword: string
 }
 
-export const UserPasswordCard = () => {
-  const { updatePassword, isPasswordLoading } = useUpdatePassword()
+interface UserPasswordCardProps {
+  onUpdatePassword: (data: PasswordData) => Promise<boolean>
+  isLoading: boolean
+}
+
+export const UserPasswordCard = ({
+  onUpdatePassword,
+  isLoading,
+}: UserPasswordCardProps) => {
   const [form] = Form.useForm<PasswordFormValues>()
 
   const handlePasswordSubmit = async (values: PasswordFormValues) => {
-    const isSuccess = await updatePassword({
+    const isSuccess = await onUpdatePassword({
       oldPassword: values.oldPassword,
       newPassword: values.newPassword,
     })
@@ -64,9 +71,9 @@ export const UserPasswordCard = () => {
         <Button
           type="primary"
           htmlType="submit"
-          loading={isPasswordLoading}
+          loading={isLoading}
           className={classes.passwordCard__saveButton}>
-          {isPasswordLoading ? 'Сохранение...' : 'Сохранить пароль'}
+          {isLoading ? 'Сохранение...' : 'Сохранить пароль'}
         </Button>
       </Form>
     </section>
