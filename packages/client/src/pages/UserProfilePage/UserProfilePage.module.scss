@@ -1,0 +1,149 @@
+.userGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.header {
+  &__eyebrow {
+    margin: 0;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  &__title {
+    margin: 0;
+    margin-bottom: 10px;
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--color-text);
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: var(--color-muted);
+  }
+}
+
+.userCard,
+.passwordCard {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+}
+
+.userCard {
+  width: 50%;
+
+  &__info {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  &__name {
+    margin: 0;
+    margin-bottom: 5px;
+    font-size: 24px;
+  }
+
+  &__id {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  &__avatarButton {
+    padding: 7px;
+    margin: 20px 0;
+    font-size: 21px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-muted);
+    border-radius: 5px;
+  }
+
+  &__divider {
+    border: 1px solid var(--color-border);
+  }
+}
+
+.contacts {
+  &__title {
+    font-weight: bold;
+    font-size: 21px;
+  }
+
+  &__value {
+    margin: 0;
+    margin-bottom: 10px;
+  }
+
+  &__link {
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  &__label,
+  &__value {
+    align-self: baseline;
+  }
+}
+
+.darkMode {
+  display: flex;
+  justify-content: space-between;
+
+  &__label {
+    font-size: 21px;
+  }
+}
+
+.passwordCard {
+  width: 40%;
+
+  &__title {
+    margin: 0;
+    margin-bottom: 10px;
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--color-text);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+
+  &__input {
+    padding: 7px;
+    margin-bottom: 5px;
+    font-size: 18px;
+    border: 1px solid var(--color-muted);
+    border-radius: 10px;
+  }
+
+  &__saveButton {
+    padding: 10px;
+    width: fit-content;
+    font-size: 21px;
+    color: var(--color-surface);
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: 10px;
+  }
+}
