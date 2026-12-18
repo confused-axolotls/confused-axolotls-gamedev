@@ -2,46 +2,74 @@ import { useState } from 'react'
 import { userApi, PasswordData } from '@/api/userAPI'
 import { getAvatarUrl } from '@/api/http'
 
+export type RequestState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success' }
+  | { status: 'error'; message: string }
+
+export interface UserProfile {
+  name: string
+  username: string
+  email: string
+  phone: string
+  avatar: string | null
+}
+
 export const useProfile = () => {
-  const [isAvatarLoading, setIsAvatarLoading] = useState(false)
-  const [isPasswordLoading, setIsPasswordLoading] = useState(false)
+  const [profile, setProfile] = useState<UserProfile>({
+    name: 'Иван Иванов',
+    username: '@someID',
+    email: 'ivan@example.com',
+    phone: '+7 999 000-00-00',
+    avatar: null,
+  })
+
+  const [avatarState, setAvatarState] = useState<RequestState>({
+    status: 'idle',
+  })
+  const [passwordState, setPasswordState] = useState<RequestState>({
+    status: 'idle',
+  })
 
   const updateAvatar = async (file: File) => {
     const formData = new FormData()
     formData.append('avatar', file)
-    setIsAvatarLoading(true)
+    setAvatarState({ status: 'loading' })
 
     try {
       const updatedUser = await userApi.updateAvatar(formData)
-      console.log('Аватар успешно обновлен')
-      return getAvatarUrl(updatedUser.avatar)
-    } catch {
-      console.log('Не удалось загрузить аватар')
-      return null
-    } finally {
-      setIsAvatarLoading(false)
+      const newAvatarUrl = getAvatarUrl(updatedUser.avatar)
+
+      setProfile(prev => ({ ...prev, avatar: newAvatarUrl }))
+      setAvatarState({ status: 'success' })
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Не удалось загрузить аватар'
+      setAvatarState({ status: 'error', message })
     }
   }
 
   const updatePassword = async (data: PasswordData) => {
-    setIsPasswordLoading(true)
+    setPasswordState({ status: 'loading' })
 
     try {
       await userApi.updatePassword(data)
-      console.log('Пароль успешно изменен')
+      setPasswordState({ status: 'success' })
       return true
-    } catch {
-      console.log('Ошибка при смене пароля')
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Ошибка при смене пароля'
+      setPasswordState({ status: 'error', message })
       return false
-    } finally {
-      setIsPasswordLoading(false)
     }
   }
 
   return {
+    profile,
+    avatarState,
+    passwordState,
     updateAvatar,
-    isAvatarLoading,
     updatePassword,
-    isPasswordLoading,
   }
 }

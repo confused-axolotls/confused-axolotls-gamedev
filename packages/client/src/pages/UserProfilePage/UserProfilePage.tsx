@@ -4,7 +4,7 @@ import { useProfile } from '@/hooks/useProfile'
 import classes from './UserProfilePage.module.scss'
 
 export const UserProfilePage = () => {
-  const { updateAvatar, isAvatarLoading, updatePassword, isPasswordLoading } =
+  const { profile, avatarState, passwordState, updateAvatar, updatePassword } =
     useProfile()
 
   return (
@@ -19,12 +19,13 @@ export const UserProfilePage = () => {
 
       <div className={classes.userGroup}>
         <UserInfoCard
+          profile={profile}
+          state={avatarState}
           onUpdateAvatar={updateAvatar}
-          isLoading={isAvatarLoading}
         />
         <UserPasswordCard
+          state={passwordState}
           onUpdatePassword={updatePassword}
-          isLoading={isPasswordLoading}
         />
       </div>
     </main>

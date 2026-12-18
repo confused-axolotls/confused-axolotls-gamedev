@@ -1,5 +1,6 @@
 import { Button, Form, Input } from 'antd'
 import { PasswordData } from '@/api/userAPI'
+import { RequestState } from '@/hooks/useProfile'
 import classes from '../../UserProfilePage.module.scss'
 
 interface PasswordFormValues {
@@ -8,15 +9,16 @@ interface PasswordFormValues {
 }
 
 interface UserPasswordCardProps {
+  state: RequestState
   onUpdatePassword: (data: PasswordData) => Promise<boolean>
-  isLoading: boolean
 }
 
 export const UserPasswordCard = ({
+  state,
   onUpdatePassword,
-  isLoading,
 }: UserPasswordCardProps) => {
   const [form] = Form.useForm<PasswordFormValues>()
+  const isLoading = state.status === 'loading'
 
   const handlePasswordSubmit = async (values: PasswordFormValues) => {
     const isSuccess = await onUpdatePassword({
@@ -67,6 +69,10 @@ export const UserPasswordCard = ({
             className={classes.passwordCard__input}
           />
         </Form.Item>
+
+        {state.status === 'error' && (
+          <p style={{ color: 'red', marginBottom: 12 }}>{state.message}</p>
+        )}
 
         <Button
           type="primary"

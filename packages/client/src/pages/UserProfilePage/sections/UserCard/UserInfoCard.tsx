@@ -1,43 +1,40 @@
-import { useState } from 'react'
 import { Avatar, Button, Descriptions, Divider, Switch, Upload } from 'antd'
 import type { UploadProps } from 'antd'
+import { RequestState, UserProfile } from '@/hooks/useProfile'
 import classes from '../../UserProfilePage.module.scss'
 import ProfileImg from '@/assets/icons/profile.svg'
 
 interface UserInfoCardProps {
-  onUpdateAvatar: (file: File) => Promise<string | null>
-  isLoading: boolean
+  profile: UserProfile
+  state: RequestState
+  onUpdateAvatar: (file: File) => Promise<void>
 }
 
 export const UserInfoCard = ({
+  profile,
+  state,
   onUpdateAvatar,
-  isLoading,
 }: UserInfoCardProps) => {
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
+  const isLoading = state.status === 'loading'
 
   const handleBeforeUpload: UploadProps['beforeUpload'] = async file => {
-    const newAvatarUrl = await onUpdateAvatar(file)
-    if (newAvatarUrl) {
-      setAvatarUrl(newAvatarUrl)
-    }
+    await onUpdateAvatar(file)
     return false
   }
-
-  const avatarSrc = avatarUrl || ProfileImg
 
   return (
     <section className={classes.userCard}>
       <div className={classes.userCard__info}>
         <Avatar
-          src={avatarSrc}
-          alt="Аватар: Иван Иванов"
+          src={profile.avatar || ProfileImg}
+          alt={`Аватар: ${profile.name}`}
           shape="square"
           size={64}
           className={classes.userCard__avatar}
         />
         <div className={classes.userCard__details}>
-          <h2 className={classes.userCard__name}>Иван Иванов</h2>
-          <p className={classes.userCard__id}>@someID</p>
+          <h2 className={classes.userCard__name}>{profile.name}</h2>
+          <p className={classes.userCard__id}>{profile.username}</p>
         </div>
       </div>
 
@@ -51,6 +48,10 @@ export const UserInfoCard = ({
         </Button>
       </Upload>
 
+      {state.status === 'error' && (
+        <p style={{ color: 'red', marginTop: 8 }}>{state.message}</p>
+      )}
+
       <Divider className={classes.userCard__divider} />
 
       <Descriptions
@@ -63,16 +64,18 @@ export const UserInfoCard = ({
         <Descriptions.Item
           label={<span className={classes.contacts__title}>Email</span>}
           className={classes.contacts__item}>
-          <a href="mailto:ivan@example.com" className={classes.contacts__link}>
-            ivan@example.com
+          <a
+            href={`mailto:${profile.email}`}
+            className={classes.contacts__link}>
+            {profile.email}
           </a>
         </Descriptions.Item>
 
         <Descriptions.Item
           label={<span className={classes.contacts__title}>Телефон</span>}
           className={classes.contacts__item}>
-          <a href="tel:+79990000000" className={classes.contacts__link}>
-            +7 999 000-00-00
+          <a href={`tel:${profile.phone}`} className={classes.contacts__link}>
+            {profile.phone}
           </a>
         </Descriptions.Item>
       </Descriptions>
