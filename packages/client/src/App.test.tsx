@@ -1,5 +1,17 @@
 import { render, screen } from '@testing-library/react'
+import { http } from '@/api/http'
 import App from './App'
+
+jest.mock('@/api/http', () => ({
+  API_URL: 'https://ya-praktikum.tech',
+  getAvatarUrl: jest.fn(() => null),
+  http: {
+    get: jest.fn(),
+    post: jest.fn(),
+    put: jest.fn(),
+    delete: jest.fn(),
+  },
+}))
 
 const mockUser = {
   id: 1,
@@ -13,12 +25,7 @@ const mockUser = {
 }
 
 beforeEach(() => {
-  global.fetch = jest.fn(() =>
-    Promise.resolve({
-      ok: true,
-      text: () => Promise.resolve(JSON.stringify(mockUser)),
-    })
-  ) as jest.Mock
+  jest.mocked(http.get).mockResolvedValue({ data: mockUser })
 })
 
 afterEach(() => {

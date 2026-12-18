@@ -1,0 +1,87 @@
+import { Button, Form, Input } from 'antd'
+import { PasswordData } from '@/api/userAPI'
+import { RequestState } from '@/hooks/useProfile'
+import classes from '../../UserProfilePage.module.scss'
+
+interface PasswordFormValues {
+  oldPassword: string
+  newPassword: string
+}
+
+interface UserPasswordCardProps {
+  state: RequestState
+  onUpdatePassword: (data: PasswordData) => Promise<boolean>
+}
+
+export const UserPasswordCard = ({
+  state,
+  onUpdatePassword,
+}: UserPasswordCardProps) => {
+  const [form] = Form.useForm<PasswordFormValues>()
+  const isLoading = state.status === 'loading'
+
+  const handlePasswordSubmit = async (values: PasswordFormValues) => {
+    const isSuccess = await onUpdatePassword({
+      oldPassword: values.oldPassword,
+      newPassword: values.newPassword,
+    })
+
+    if (isSuccess) {
+      form.resetFields()
+    }
+  }
+
+  return (
+    <section className={classes.passwordCard}>
+      <h2 className={classes.passwordCard__title}>Смена пароля</h2>
+
+      <Form
+        form={form}
+        layout="vertical"
+        onFinish={handlePasswordSubmit}
+        requiredMark={false}
+        className={classes.passwordCard__form}>
+        <Form.Item
+          name="oldPassword"
+          label={
+            <span className={classes.passwordCard__label}>Текущий пароль</span>
+          }
+          rules={[{ required: true, message: 'Введите текущий пароль' }]}>
+          <Input.Password
+            id="user-current-password"
+            placeholder="Введите пароль"
+            className={classes.passwordCard__input}
+          />
+        </Form.Item>
+
+        <Form.Item
+          name="newPassword"
+          label={
+            <span className={classes.passwordCard__label}>Новый пароль</span>
+          }
+          rules={[
+            { required: true, message: 'Введите новый пароль' },
+            { min: 8, message: 'Минимум 8 символов' },
+          ]}>
+          <Input.Password
+            id="user-new-password"
+            placeholder="Минимум 8 символов"
+            className={classes.passwordCard__input}
+          />
+        </Form.Item>
+
+        {state.status === 'error' && (
+          <p style={{ color: 'red', marginBottom: 12 }}>{state.message}</p>
+        )}
+
+        <Button
+          type="primary"
+          htmlType="submit"
+          loading={isLoading}
+          className={classes.passwordCard__saveButton}>
+          {isLoading ? 'Сохранение...' : 'Сохранить пароль'}
+        </Button>
+      </Form>
+    </section>
+  )
+}

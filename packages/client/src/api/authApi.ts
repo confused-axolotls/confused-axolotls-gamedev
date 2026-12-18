@@ -1,19 +1,10 @@
-import { PRAKTIKUM_API_URL } from '@/constants'
+import axios from 'axios'
+import { http } from './http'
+import { UserResponse } from './userAPI'
 
 export interface SignInRequest {
   login: string
   password: string
-}
-
-export interface User {
-  id: number
-  first_name: string
-  second_name: string
-  display_name: string | null
-  login: string
-  email: string
-  phone: string
-  avatar: string | null
 }
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -25,42 +16,33 @@ const ERROR_MESSAGES: Record<string, string> = {
 const formatErrorMessage = (rawMessage: string): string =>
   ERROR_MESSAGES[rawMessage] || rawMessage
 
-const request = async <T>(
-  endpoint: string,
-  options: RequestInit = {}
-): Promise<T> => {
-  const response = await fetch(`${PRAKTIKUM_API_URL}${endpoint}`, {
-    ...options,
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  })
-
-  if (!response.ok) {
-    let message = 'Ошибка запроса'
-    try {
-      const errorData = await response.json()
-      if (errorData?.reason) {
-        message = formatErrorMessage(errorData.reason)
-      }
-    } catch {
-      message = formatErrorMessage(response.statusText || message)
+const getApiErrorMessage = (error: unknown): string => {
+  if (axios.isAxiosError(error)) {
+    const reason = error.response?.data?.reason
+    if (typeof reason === 'string' && reason) {
+      return formatErrorMessage(reason)
     }
-    throw new Error(message)
+    return formatErrorMessage(error.message || 'Ошибка запроса')
   }
 
-  const text = await response.text()
-  return (text ? JSON.parse(text) : undefined) as T
+  return error instanceof Error ? error.message : 'Ошибка запроса'
 }
 
 export const authApi = {
-  signIn: (data: SignInRequest) =>
-    request<void>('/auth/signin', {
-      method: 'POST',
-      body: JSON.stringify(data),
-    }),
+  signIn: async (data: SignInRequest): Promise<void> => {
+    try {
+      await http.post('/auth/signin', data)
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error))
+    }
+  },
 
-  getUser: () => request<User>('/auth/user'),
+  getUser: async (): Promise<UserResponse> => {
+    try {
+      const response = await http.get<UserResponse>('/auth/user')
+      return response.data
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error))
+    }
+  },
 }
