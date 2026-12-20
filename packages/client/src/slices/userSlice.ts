@@ -1,12 +1,12 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '@/store'
-import { SERVER_HOST } from '@/constants'
-import { authApi, SignInRequest, User } from '@/api/authApi'
+import { authApi, SignInRequest } from '@/api/authApi'
+import { UserResponse } from '@/api/userAPI'
 
-export type { User }
+export type { UserResponse }
 
 export interface UserState {
-  data: User | null
+  data: UserResponse | null
   isLoading: boolean
   isInitialized: boolean
   error: string | null
@@ -34,10 +34,10 @@ export const fetchUserThunk = createAsyncThunk(
 
 export const signInThunk = createAsyncThunk(
   'user/signInThunk',
-  async (credentials: SignInRequest, { dispatch, rejectWithValue }) => {
+  async (credentials: SignInRequest, { rejectWithValue }) => {
     try {
       await authApi.signIn(credentials)
-      return await dispatch(fetchUserThunk()).unwrap()
+      return await authApi.getUser()
     } catch (error) {
       return rejectWithValue(
         error instanceof Error ? error.message : 'Ошибка авторизации'
@@ -90,9 +90,5 @@ export const userSlice = createSlice({
 
 export const { clearUserError } = userSlice.actions
 export const selectUser = (state: RootState) => state.user.data
-export const selectUserLoading = (state: RootState) => state.user.isLoading
-export const selectUserInitialized = (state: RootState) =>
-  state.user.isInitialized
-export const selectUserError = (state: RootState) => state.user.error
 
 export default userSlice.reducer

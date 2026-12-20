@@ -1,34 +1,9 @@
-import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { Alert, Button, Divider, Form, Input } from 'antd'
-import { useDispatch, useSelector } from '@/store'
-import {
-  clearUserError,
-  selectUserError,
-  selectUserLoading,
-  signInThunk,
-} from '@/slices/userSlice'
-import { SignInRequest } from '@/api/authApi'
+import { useSignIn } from '@/hooks/useSignIn'
 import classes from './SignInPage.module.scss'
 
 export const SignInPage = () => {
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
-  const isLoading = useSelector(selectUserLoading)
-  const error = useSelector(selectUserError)
-
-  useEffect(() => {
-    return () => {
-      dispatch(clearUserError())
-    }
-  }, [dispatch])
-
-  const handleFinish = async (values: SignInRequest) => {
-    const result = await dispatch(signInThunk(values))
-    if (signInThunk.fulfilled.match(result)) {
-      navigate('/', { replace: true })
-    }
-  }
+  const { isLoading, error, handleFinish, goToSignUp } = useSignIn()
 
   return (
     <main className={classes.signIn}>
@@ -90,7 +65,7 @@ export const SignInPage = () => {
             className={classes.card__register}
             type="link"
             htmlType="button"
-            onClick={() => navigate('/sign-up')}
+            onClick={goToSignUp}
             block>
             Создать аккаунт
           </Button>
