@@ -1,8 +1,10 @@
+import { useNavigate } from 'react-router-dom'
 import { Button } from 'antd'
 import classes from './Info.module.scss'
 import LogoIcon from '@/assets/icons/logo.svg'
 
 export const Info = () => {
+  const navigate = useNavigate()
   return (
     <section className={classes.info}>
       <div className={classes.text}>
@@ -11,7 +13,10 @@ export const Info = () => {
         <span className={classes.text__description}>
           Играй в браузере, следи за результатами и общайся с другими игроками.
         </span>
-        <Button className={classes.text__playButton} type="primary">
+        <Button
+          className={classes.text__playButton}
+          type="primary"
+          onClick={() => navigate('/game')}>
           Играть
         </Button>
       </div>
