@@ -1,14 +1,62 @@
-import type { RouteObject } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Outlet, type RouteObject } from 'react-router-dom'
+import { Spin } from 'antd'
 import { DefaultLayout } from '@/layouts/DefaultLayout'
 import { MainPage } from '@/pages/MainPage'
+import { SignInPage } from '@/pages/SignInPage'
 import { UserProfilePage } from '@/pages/UserProfilePage/UserProfilePage'
+import { RootState, useDispatch, useSelector } from '@/store'
+import { fetchUserThunk } from '@/slices/userSlice'
+import { ProtectedRoute } from './ProtectedRoute'
+import { GuestRoute } from './GuestRoute'
+
+const AuthInitializer = () => {
+  const dispatch = useDispatch()
+  const isInitialized = useSelector(
+    (state: RootState) => state.user.isInitialized
+  )
+
+  useEffect(() => {
+    if (!isInitialized) {
+      dispatch(fetchUserThunk())
+    }
+  }, [dispatch, isInitialized])
+
+  if (!isInitialized) {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          minHeight: '100vh',
+        }}>
+        <Spin size="large" />
+      </div>
+    )
+  }
+
+  return <Outlet />
+}
 
 export const routes: RouteObject[] = [
   {
-    Component: DefaultLayout,
+    Component: AuthInitializer,
     children: [
-      { index: true, Component: MainPage },
-      { path: '/profile', Component: UserProfilePage },
+      {
+        Component: DefaultLayout,
+        children: [
+          { index: true, Component: MainPage },
+          {
+            Component: GuestRoute,
+            children: [{ path: 'sign-in', Component: SignInPage }],
+          },
+          {
+            Component: ProtectedRoute,
+            children: [{ path: 'profile', Component: UserProfilePage }],
+          },
+        ],
+      },
     ],
   },
 ]
