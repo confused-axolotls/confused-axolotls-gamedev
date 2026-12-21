@@ -9,7 +9,13 @@ const requiredNoSpaces = (message: string) => [
 ]
 
 export const SignUpPage = () => {
-  const { isLoading, error, handleFinish } = useSignUp()
+  const {
+    isLoading,
+    error,
+    needsProfileRetry,
+    handleFinish,
+    retryLoadProfile,
+  } = useSignUp()
 
   return (
     <main className={classes.signUp}>
@@ -109,11 +115,25 @@ export const SignUpPage = () => {
             </Form.Item>
           )}
 
+          {needsProfileRetry && (
+            <Form.Item>
+              <Button
+                type="default"
+                htmlType="button"
+                loading={isLoading}
+                onClick={retryLoadProfile}
+                block>
+                Повторить загрузку профиля
+              </Button>
+            </Form.Item>
+          )}
+
           <Button
             className={classes.card__submit}
             type="primary"
             htmlType="submit"
             loading={isLoading}
+            disabled={needsProfileRetry}
             block>
             Зарегистрироваться
           </Button>

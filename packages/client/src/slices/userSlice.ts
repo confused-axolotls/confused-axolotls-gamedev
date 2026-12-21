@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { RootState } from '@/store'
-import { authApi, SignInRequest, SignUpRequest } from '@/api/authApi'
+import { authApi, SignInRequest } from '@/api/authApi'
 import { UserResponse } from '@/api/userAPI'
 
 export type { UserResponse }
@@ -17,16 +17,6 @@ const initialState: UserState = {
   isLoading: false,
   isInitialized: false,
   error: null,
-}
-
-const getThunkErrorMessage = (error: unknown, fallback: string) => {
-  if (error instanceof Error) {
-    return error.message
-  }
-  if (typeof error === 'string') {
-    return error
-  }
-  return fallback
 }
 
 export const fetchUserThunk = createAsyncThunk(
@@ -52,18 +42,6 @@ export const signInThunk = createAsyncThunk(
       return rejectWithValue(
         error instanceof Error ? error.message : 'Ошибка авторизации'
       )
-    }
-  }
-)
-
-export const signUpThunk = createAsyncThunk(
-  'user/signUpThunk',
-  async (payload: SignUpRequest, { rejectWithValue }) => {
-    try {
-      await authApi.signUp(payload)
-      return await authApi.getUser()
-    } catch (error) {
-      return rejectWithValue(getThunkErrorMessage(error, 'Ошибка регистрации'))
     }
   }
 )
@@ -106,23 +84,6 @@ export const userSlice = createSlice({
         state.isLoading = false
         state.error =
           typeof payload === 'string' ? payload : 'Неверный логин или пароль'
-      })
-      .addCase(signUpThunk.pending, state => {
-        state.isLoading = true
-        state.error = null
-      })
-      .addCase(signUpThunk.fulfilled, (state, { payload }) => {
-        state.data = payload
-        state.isLoading = false
-        state.isInitialized = true
-        state.error = null
-      })
-      .addCase(signUpThunk.rejected, (state, { payload }) => {
-        state.isLoading = false
-        state.error =
-          typeof payload === 'string'
-            ? payload
-            : 'Не удалось зарегистрироваться'
       })
   },
 })
