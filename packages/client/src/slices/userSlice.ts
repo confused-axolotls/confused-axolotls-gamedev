@@ -129,9 +129,5 @@ export const userSlice = createSlice({
 
 export const { clearUserError } = userSlice.actions
 export const selectUser = (state: RootState) => state.user.data
-export const selectUserLoading = (state: RootState) => state.user.isLoading
-export const selectUserInitialized = (state: RootState) =>
-  state.user.isInitialized
-export const selectUserError = (state: RootState) => state.user.error
 
 export default userSlice.reducer

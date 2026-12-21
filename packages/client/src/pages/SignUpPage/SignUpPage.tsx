@@ -1,37 +1,15 @@
-import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Alert, Button, Form, Input } from 'antd'
-import { useDispatch, useSelector } from '@/store'
-import {
-  clearUserError,
-  selectUserError,
-  selectUserLoading,
-  signUpThunk,
-} from '@/slices/userSlice'
-import { authApi, SignUpRequest } from '@/api/authApi'
+import { useSignUp } from '@/hooks/useSignUp'
 import classes from './SignUpPage.module.scss'
 
+const requiredNoSpaces = (message: string) => [
+  { required: true, message },
+  { whitespace: true, message: 'Поле не может состоять из пробелов' },
+]
+
 export const SignUpPage = () => {
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
-  const isLoading = useSelector(selectUserLoading)
-  const error = useSelector(selectUserError)
-
-  useEffect(() => {
-    void authApi.resetSession()
-
-    return () => {
-      dispatch(clearUserError())
-    }
-  }, [dispatch])
-
-  const handleFinish = async (values: SignUpRequest) => {
-    await authApi.resetSession()
-    const result = await dispatch(signUpThunk(values))
-    if (signUpThunk.fulfilled.match(result)) {
-      navigate('/', { replace: true })
-    }
-  }
+  const { isLoading, error, handleFinish } = useSignUp()
 
   return (
     <main className={classes.signUp}>
@@ -43,7 +21,6 @@ export const SignUpPage = () => {
         </p>
 
         <Form
-          className={classes.card__form}
           layout="vertical"
           requiredMark={false}
           colon={false}
@@ -52,7 +29,7 @@ export const SignUpPage = () => {
             label="Имя"
             name="first_name"
             rules={[
-              { required: true, message: 'Введите имя' },
+              ...requiredNoSpaces('Введите имя'),
               {
                 pattern: /^[A-ZА-ЯЁ][a-zа-яёA-ZА-ЯЁ-]*$/,
                 message: 'С заглавной буквы, без пробелов и цифр',
@@ -65,7 +42,7 @@ export const SignUpPage = () => {
             label="Фамилия"
             name="second_name"
             rules={[
-              { required: true, message: 'Введите фамилию' },
+              ...requiredNoSpaces('Введите фамилию'),
               {
                 pattern: /^[A-ZА-ЯЁ][a-zа-яёA-ZА-ЯЁ-]*$/,
                 message: 'С заглавной буквы, без пробелов и цифр',
@@ -78,7 +55,7 @@ export const SignUpPage = () => {
             label="Логин"
             name="login"
             rules={[
-              { required: true, message: 'Введите логин' },
+              ...requiredNoSpaces('Введите логин'),
               {
                 pattern: /^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{3,20}$/,
                 message: 'От 3 до 20 символов, латиница',
@@ -91,7 +68,7 @@ export const SignUpPage = () => {
             label="Email"
             name="email"
             rules={[
-              { required: true, message: 'Введите email' },
+              ...requiredNoSpaces('Введите email'),
               { type: 'email', message: 'Некорректный email' },
             ]}>
             <Input placeholder="name@example.com" autoComplete="email" />
@@ -101,7 +78,7 @@ export const SignUpPage = () => {
             label="Пароль"
             name="password"
             rules={[
-              { required: true, message: 'Введите пароль' },
+              ...requiredNoSpaces('Введите пароль'),
               {
                 pattern: /^(?=.*[A-Z])(?=.*\d).{8,40}$/,
                 message: 'От 8 символов, заглавная буква и цифра',
@@ -117,7 +94,7 @@ export const SignUpPage = () => {
             label="Телефон"
             name="phone"
             rules={[
-              { required: true, message: 'Введите телефон' },
+              ...requiredNoSpaces('Введите телефон'),
               {
                 pattern: /^\+?\d{10,15}$/,
                 message: 'От 10 до 15 цифр, можно с +',
@@ -141,14 +118,9 @@ export const SignUpPage = () => {
             Зарегистрироваться
           </Button>
 
-          <Button
-            className={classes.card__signIn}
-            type="link"
-            htmlType="button"
-            onClick={() => navigate('/sign-in')}
-            block>
+          <Link className={classes.card__signIn} to="/sign-in">
             Уже есть аккаунт? Войти
-          </Button>
+          </Link>
         </Form>
       </section>
     </main>
