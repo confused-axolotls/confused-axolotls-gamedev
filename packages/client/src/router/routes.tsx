@@ -4,6 +4,7 @@ import { Spin } from 'antd'
 import { DefaultLayout } from '@/layouts/DefaultLayout'
 import { MainPage } from '@/pages/MainPage'
 import { SignInPage } from '@/pages/SignInPage'
+import { SignUpPage } from '@/pages/SignUpPage'
 import { UserProfilePage } from '@/pages/UserProfilePage/UserProfilePage'
 import { RootState, useDispatch, useSelector } from '@/store'
 import { fetchUserThunk } from '@/slices/userSlice'
@@ -49,7 +50,10 @@ export const routes: RouteObject[] = [
           { index: true, Component: MainPage },
           {
             Component: GuestRoute,
-            children: [{ path: 'sign-in', Component: SignInPage }],
+            children: [
+              { path: 'sign-in', Component: SignInPage },
+              { path: 'sign-up', Component: SignUpPage },
+            ],
           },
           {
             Component: ProtectedRoute,
