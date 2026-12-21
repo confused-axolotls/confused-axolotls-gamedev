@@ -1,4 +1,11 @@
-import { PRAKTIKUM_API_URL } from '@/constants'
+import axios from 'axios'
+import { http } from './http'
+import { UserResponse } from './userAPI'
+
+export interface SignInRequest {
+  login: string
+  password: string
+}
 
 export interface SignUpRequest {
   first_name: string
@@ -9,80 +16,62 @@ export interface SignUpRequest {
   phone: string
 }
 
-export interface User {
-  id: number
-  first_name: string
-  second_name: string
-  display_name: string | null
-  login: string
-  email: string
-  phone: string
-  avatar: string | null
-}
-
 const ERROR_MESSAGES: Record<string, string> = {
+  'Not found': 'Пользователь не найден',
+  'Login or password is incorrect': 'Неверный логин или пароль',
+  'User already in system': 'Пользователь уже авторизован',
   'Login already exists': 'Такой логин уже занят',
   'Email already exists': 'Такой email уже занят',
-  'User already in system': 'Пользователь уже авторизован',
   'Cookie is not valid':
     'Устаревшая сессия. Обнови страницу и отправь форму снова',
-  'Not found':
-    'Не удалось войти после регистрации. Перезапусти dev-сервер и попробуй снова',
 }
 
 const formatErrorMessage = (rawMessage: string): string =>
   ERROR_MESSAGES[rawMessage] || rawMessage
 
-const request = async <T>(
-  endpoint: string,
-  options: RequestInit = {}
-): Promise<T> => {
-  const response = await fetch(`${PRAKTIKUM_API_URL}${endpoint}`, {
-    ...options,
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  })
-
-  if (!response.ok) {
-    let message = 'Ошибка запроса'
-    try {
-      const errorData = await response.json()
-      if (errorData?.reason) {
-        message = formatErrorMessage(errorData.reason)
-      }
-    } catch {
-      message = formatErrorMessage(response.statusText || message)
+const getApiErrorMessage = (error: unknown): string => {
+  if (axios.isAxiosError(error)) {
+    const reason = error.response?.data?.reason
+    if (typeof reason === 'string' && reason) {
+      return formatErrorMessage(reason)
     }
-    throw new Error(message)
+    return formatErrorMessage(error.message || 'Ошибка запроса')
   }
 
-  const text = await response.text()
-  return (text ? JSON.parse(text) : undefined) as T
+  return error instanceof Error ? error.message : 'Ошибка запроса'
 }
 
 export const authApi = {
-  resetSession: async () => {
+  resetSession: async (): Promise<void> => {
     try {
-      await fetch(`${PRAKTIKUM_API_URL}/auth/logout`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      })
+      await http.post('/auth/logout')
     } catch {
       return
     }
   },
 
-  signUp: (data: SignUpRequest) =>
-    request<void>('/auth/signup', {
-      method: 'POST',
-      body: JSON.stringify(data),
-    }),
+  signIn: async (data: SignInRequest): Promise<void> => {
+    try {
+      await http.post('/auth/signin', data)
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error))
+    }
+  },
 
-  getUser: () => request<User>('/auth/user'),
+  signUp: async (data: SignUpRequest): Promise<void> => {
+    try {
+      await http.post('/auth/signup', data)
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error))
+    }
+  },
+
+  getUser: async (): Promise<UserResponse> => {
+    try {
+      const response = await http.get<UserResponse>('/auth/user')
+      return response.data
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error))
+    }
+  },
 }

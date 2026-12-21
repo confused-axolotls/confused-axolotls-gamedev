@@ -1,1 +1,1 @@
-export { UiKitProvider } from './UiKitProvider'
+export { UiKitProvider, useTheme } from './UiKitProvider'
