@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useDispatch, useSelector } from '@/store'
+import { logoutThunk } from '@/slices/userSlice'
 import { userApi, PasswordData } from '@/api/userAPI'
 import { getAvatarUrl } from '@/api/http'
 
@@ -17,6 +19,8 @@ export interface UserProfile {
 }
 
 export const useProfile = () => {
+  const dispatch = useDispatch()
+  const isLoggingOut = useSelector(state => state.user.isLoading)
   const [profile, setProfile] = useState<UserProfile>({
     name: 'Иван Иванов',
     username: '@someID',
@@ -65,11 +69,15 @@ export const useProfile = () => {
     }
   }
 
+  const logout = () => dispatch(logoutThunk()).unwrap()
+
   return {
     profile,
     avatarState,
     passwordState,
+    isLoggingOut,
     updateAvatar,
     updatePassword,
+    logout,
   }
 }

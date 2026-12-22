@@ -46,7 +46,7 @@ export const authApi = {
     try {
       await http.post('/auth/logout')
     } catch {
-      return
+      throw new Error('Ошибка при завершении сессии')
     }
   },
 
