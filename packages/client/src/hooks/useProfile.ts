@@ -3,6 +3,13 @@ import { userApi, PasswordData, UserResponse } from '@/api/userAPI'
 import { authApi } from '@/api/authAPI'
 import { getAvatarUrl } from '@/api/http'
 
+export const ALLOWED_AVATAR_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/gif',
+  'image/webp',
+]
+
 export type RequestState =
   | { status: 'idle' }
   | { status: 'loading' }
@@ -72,6 +79,14 @@ export const useProfile = () => {
   }, [])
 
   const updateAvatar = async (file: File) => {
+    if (!ALLOWED_AVATAR_TYPES.includes(file.type)) {
+      setAvatarState({
+        status: 'error',
+        message: 'Можно загрузить только изображение (JPEG, PNG, GIF или WEBP)',
+      })
+      return
+    }
+
     const formData = new FormData()
     formData.append('avatar', file)
     setAvatarState({ status: 'loading' })

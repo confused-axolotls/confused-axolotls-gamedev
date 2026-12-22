@@ -1,6 +1,10 @@
 import { Avatar, Button, Descriptions, Divider, Switch, Upload } from 'antd'
 import type { UploadProps } from 'antd'
-import { RequestState, UserProfile } from '@/hooks/useProfile'
+import {
+  ALLOWED_AVATAR_TYPES,
+  RequestState,
+  UserProfile,
+} from '@/hooks/useProfile'
 import classes from '../../UserProfilePage.module.scss'
 import ProfileImg from '@/assets/icons/profile.svg'
 
@@ -19,6 +23,11 @@ export const UserInfoCard = ({
 
   const handleBeforeUpload: UploadProps['beforeUpload'] = async file => {
     await onUpdateAvatar(file)
+
+    if (!ALLOWED_AVATAR_TYPES.includes(file.type)) {
+      return Upload.LIST_IGNORE
+    }
+
     return false
   }
 
@@ -39,7 +48,7 @@ export const UserInfoCard = ({
       </div>
 
       <Upload
-        accept="image/jpeg,image/png,image/gif,image/webp"
+        accept={ALLOWED_AVATAR_TYPES.join(',')}
         showUploadList={false}
         beforeUpload={handleBeforeUpload}
         disabled={isLoading}>
