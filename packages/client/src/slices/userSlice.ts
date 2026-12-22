@@ -1,53 +1,94 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { RootState } from '@/store'
-import { SERVER_HOST } from '@/constants'
+import { authApi, SignInRequest } from '@/api/authApi'
+import { UserResponse } from '@/api/userAPI'
 
-interface User {
-  name: string
-  secondName: string
-}
+export type { UserResponse }
 
 export interface UserState {
-  data: User | null
+  data: UserResponse | null
   isLoading: boolean
+  isInitialized: boolean
+  error: string | null
 }
 
 const initialState: UserState = {
   data: null,
   isLoading: false,
+  isInitialized: false,
+  error: null,
 }
 
 export const fetchUserThunk = createAsyncThunk(
   'user/fetchUserThunk',
-  async (_: void) => {
-    const url = `${SERVER_HOST}/user`
-    return fetch(url).then(res => res.json())
+  async (_, { rejectWithValue }) => {
+    try {
+      return await authApi.getUser()
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : 'Не удалось получить данные'
+      )
+    }
+  }
+)
+
+export const signInThunk = createAsyncThunk(
+  'user/signInThunk',
+  async (credentials: SignInRequest, { rejectWithValue }) => {
+    try {
+      await authApi.signIn(credentials)
+      return await authApi.getUser()
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : 'Ошибка авторизации'
+      )
+    }
   }
 )
 
 export const userSlice = createSlice({
   name: 'user',
   initialState,
-  reducers: {},
+  reducers: {
+    clearUserError: state => {
+      state.error = null
+    },
+  },
   extraReducers: builder => {
     builder
-      .addCase(fetchUserThunk.pending.type, state => {
-        state.data = null
+      .addCase(fetchUserThunk.pending, state => {
         state.isLoading = true
       })
-      .addCase(
-        fetchUserThunk.fulfilled.type,
-        (state, { payload }: PayloadAction<User>) => {
-          state.data = payload
-          state.isLoading = false
-        }
-      )
-      .addCase(fetchUserThunk.rejected.type, state => {
+      .addCase(fetchUserThunk.fulfilled, (state, { payload }) => {
+        state.data = payload
         state.isLoading = false
+        state.isInitialized = true
+        state.error = null
+      })
+      .addCase(fetchUserThunk.rejected, state => {
+        state.data = null
+        state.isLoading = false
+        state.isInitialized = true
+      })
+      .addCase(signInThunk.pending, state => {
+        state.isLoading = true
+        state.error = null
+      })
+      .addCase(signInThunk.fulfilled, (state, { payload }) => {
+        state.data = payload
+        state.isLoading = false
+        state.isInitialized = true
+        state.error = null
+      })
+      .addCase(signInThunk.rejected, (state, { payload }) => {
+        state.isLoading = false
+        state.error =
+          typeof payload === 'string' ? payload : 'Неверный логин или пароль'
       })
   },
 })
 
+export const { clearUserError } = userSlice.actions
 export const selectUser = (state: RootState) => state.user.data
 
 export default userSlice.reducer
