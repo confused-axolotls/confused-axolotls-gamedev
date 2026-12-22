@@ -1,4 +1,4 @@
-import { http } from './http'
+import { http, getApiErrorMessage } from './http'
 
 export interface UserResponse {
   id: number
@@ -18,12 +18,23 @@ export interface PasswordData {
 
 export const userApi = {
   updateAvatar: async (data: FormData): Promise<UserResponse> => {
-    const response = await http.put<UserResponse>('/user/profile/avatar', data)
-    return response.data
+    try {
+      const response = await http.put<UserResponse>(
+        '/user/profile/avatar',
+        data
+      )
+      return response.data
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error, 'Не удалось загрузить аватар'))
+    }
   },
 
   updatePassword: async (data: PasswordData): Promise<string> => {
-    const response = await http.put<string>('/user/password', data)
-    return response.data
+    try {
+      const response = await http.put<string>('/user/password', data)
+      return response.data
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error, 'Не удалось изменить пароль'))
+    }
   },
 }
