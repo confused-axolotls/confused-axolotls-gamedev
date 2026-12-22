@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { RootState } from '@/store'
-import { authApi, SignInRequest } from '@/api/authAPI'
+import { authApi, SignInRequest } from '@/api/authApi'
 import { UserResponse } from '@/api/userAPI'
 
 export type { UserResponse }

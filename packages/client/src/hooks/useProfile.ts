@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { userApi, PasswordData, UserResponse } from '@/api/userAPI'
-import { authApi } from '@/api/authAPI'
+import { authApi } from '@/api/authApi'
 import { getAvatarUrl } from '@/api/http'
 
 export const ALLOWED_AVATAR_TYPES = [

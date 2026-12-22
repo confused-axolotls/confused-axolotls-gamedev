@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useDispatch } from '@/store'
-import { authApi, SignUpRequest } from '@/api/authAPI'
+import { authApi, SignUpRequest } from '@/api/authApi'
 import { fetchUserThunk } from '@/slices/userSlice'
 
 const COOKIE_ERROR_MESSAGE =
