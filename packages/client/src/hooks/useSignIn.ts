@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { RootState, useDispatch, useSelector } from '@/store'
 import { clearUserError, signInThunk } from '@/slices/userSlice'
-import { SignInRequest } from '@/api/authApi'
+import { SignInRequest } from '@/api/authAPI'
 
 export const useSignIn = () => {
   const dispatch = useDispatch()
