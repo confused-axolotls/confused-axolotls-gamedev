@@ -1,5 +1,6 @@
 import { Alert, Button, Divider, Form, Input } from 'antd'
 import { useSignIn } from '@/hooks/useSignIn'
+import { antdValidator } from '@/utils/validation'
 import classes from './SignInPage.module.scss'
 
 export const SignInPage = () => {
@@ -19,18 +20,19 @@ export const SignInPage = () => {
           layout="vertical"
           requiredMark={false}
           colon={false}
+          validateTrigger={['onBlur', 'onFocus']}
           onFinish={handleFinish}>
           <Form.Item
             label="Логин"
             name="login"
-            rules={[{ required: true, message: 'Введите логин' }]}>
+            rules={[{ validator: antdValidator('login') }]}>
             <Input placeholder="Например, nord_7" autoComplete="username" />
           </Form.Item>
 
           <Form.Item
             label="Пароль"
             name="password"
-            rules={[{ required: true, message: 'Введите пароль' }]}>
+            rules={[{ validator: antdValidator('password') }]}>
             <Input
               type="password"
               placeholder="Введите пароль"
