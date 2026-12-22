@@ -1,4 +1,12 @@
-import { Avatar, Button, Descriptions, Divider, Switch, Upload } from 'antd'
+import {
+  Avatar,
+  Button,
+  Descriptions,
+  Divider,
+  Switch,
+  Upload,
+  Tooltip,
+} from 'antd'
 import type { UploadProps } from 'antd'
 import {
   ALLOWED_AVATAR_TYPES,
@@ -95,10 +103,13 @@ export const UserInfoCard = ({
           className={classes.darkMode__label}>
           Тёмная тема
         </label>
-        <Switch
-          id="user-dark-mode-switch"
-          className={classes.darkMode__toggle}
-        />
+        <Tooltip title="Скоро будет доступно">
+          <Switch
+            id="user-dark-mode-switch"
+            className={classes.darkMode__toggle}
+            disabled
+          />
+        </Tooltip>
       </div>
     </section>
   )
