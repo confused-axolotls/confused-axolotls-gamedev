@@ -74,6 +74,12 @@ export const UserPasswordCard = ({
           <p style={{ color: 'red', marginBottom: 12 }}>{state.message}</p>
         )}
 
+        {state.status === 'success' && (
+          <p style={{ color: '#6626be', marginBottom: 12 }}>
+            Пароль успешно изменён
+          </p>
+        )}
+
         <Button
           type="primary"
           htmlType="submit"
