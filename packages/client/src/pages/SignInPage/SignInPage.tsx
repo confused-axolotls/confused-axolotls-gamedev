@@ -1,9 +1,10 @@
 import { Alert, Button, Divider, Form, Input } from 'antd'
 import { useSignIn } from '@/hooks/useSignIn'
 import classes from './SignInPage.module.scss'
+import { Link } from 'react-router-dom'
 
 export const SignInPage = () => {
-  const { isLoading, error, handleFinish, goToSignUp } = useSignIn()
+  const { isLoading, error, handleFinish } = useSignIn()
 
   return (
     <main className={classes.signIn}>
@@ -23,7 +24,13 @@ export const SignInPage = () => {
           <Form.Item
             label="Логин"
             name="login"
-            rules={[{ required: true, message: 'Введите логин' }]}>
+            rules={[
+              {
+                required: true,
+                whitespace: true,
+                message: 'Введите логин',
+              },
+            ]}>
             <Input placeholder="Например, nord_7" autoComplete="username" />
           </Form.Item>
 
@@ -61,14 +68,9 @@ export const SignInPage = () => {
             Войти через Яндекс
           </Button>
 
-          <Button
-            className={classes.card__register}
-            type="link"
-            htmlType="button"
-            onClick={goToSignUp}
-            block>
+          <Link className={classes.card__register} to="/sign-up">
             Создать аккаунт
-          </Button>
+          </Link>
         </Form>
       </section>
     </main>
