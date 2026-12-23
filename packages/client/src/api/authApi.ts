@@ -1,5 +1,4 @@
-import axios from 'axios'
-import { http } from './http'
+import { http, getApiErrorMessage } from './http'
 import { UserResponse } from './userAPI'
 
 export interface SignInRequest {
@@ -16,31 +15,6 @@ export interface SignUpRequest {
   phone: string
 }
 
-const ERROR_MESSAGES: Record<string, string> = {
-  'Not found': 'Пользователь не найден',
-  'Login or password is incorrect': 'Неверный логин или пароль',
-  'User already in system': 'Пользователь уже авторизован',
-  'Login already exists': 'Такой логин уже занят',
-  'Email already exists': 'Такой email уже занят',
-  'Cookie is not valid':
-    'Устаревшая сессия. Обнови страницу и отправь форму снова',
-}
-
-const formatErrorMessage = (rawMessage: string): string =>
-  ERROR_MESSAGES[rawMessage] || rawMessage
-
-const getApiErrorMessage = (error: unknown): string => {
-  if (axios.isAxiosError(error)) {
-    const reason = error.response?.data?.reason
-    if (typeof reason === 'string' && reason) {
-      return formatErrorMessage(reason)
-    }
-    return formatErrorMessage(error.message || 'Ошибка запроса')
-  }
-
-  return error instanceof Error ? error.message : 'Ошибка запроса'
-}
-
 export const authApi = {
   resetSession: async (): Promise<void> => {
     try {
@@ -54,7 +28,7 @@ export const authApi = {
     try {
       await http.post('/auth/signin', data)
     } catch (error) {
-      throw new Error(getApiErrorMessage(error))
+      throw new Error(getApiErrorMessage(error, 'Не удалось войти в систему'))
     }
   },
 
@@ -62,7 +36,9 @@ export const authApi = {
     try {
       await http.post('/auth/signup', data)
     } catch (error) {
-      throw new Error(getApiErrorMessage(error))
+      throw new Error(
+        getApiErrorMessage(error, 'Не удалось зарегистрироваться')
+      )
     }
   },
 
@@ -71,7 +47,9 @@ export const authApi = {
       const response = await http.get<UserResponse>('/auth/user')
       return response.data
     } catch (error) {
-      throw new Error(getApiErrorMessage(error))
+      throw new Error(
+        getApiErrorMessage(error, 'Не удалось загрузить данные пользователя')
+      )
     }
   },
 }
