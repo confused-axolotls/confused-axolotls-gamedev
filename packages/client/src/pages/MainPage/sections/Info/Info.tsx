@@ -16,7 +16,7 @@ export const Info = () => {
         <Button
           className={classes.text__playButton}
           type="primary"
-          onClick={() => navigate('/game')}>
+          onClick={() => navigate('/game/start')}>
           Играть
         </Button>
       </div>

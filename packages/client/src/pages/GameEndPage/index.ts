@@ -1,0 +1,1 @@
+export { GameEndPage } from './GameEndPage'
