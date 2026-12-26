@@ -1,12 +1,17 @@
 import { useEffect } from 'react'
 import { Outlet, type RouteObject } from 'react-router-dom'
 import { Spin } from 'antd'
+// Layouts
 import { DefaultLayout } from '@/layouts/DefaultLayout'
+// Страницы
 import { MainPage } from '@/pages/MainPage'
 import { SignInPage } from '@/pages/SignInPage'
 import { SignUpPage } from '@/pages/SignUpPage'
 import { UserProfilePage } from '@/pages/UserProfilePage/UserProfilePage'
 import { GameStartPage } from '@/pages/GameStartPage'
+import { Error400 } from '@/pages/Error400'
+import { Error404 } from '@/pages/Error404'
+// Логика + store
 import { RootState, useDispatch, useSelector } from '@/store'
 import { fetchUserThunk } from '@/slices/userSlice'
 import { ProtectedRoute } from './ProtectedRoute'
@@ -49,6 +54,8 @@ export const routes: RouteObject[] = [
         Component: DefaultLayout,
         children: [
           { index: true, Component: MainPage },
+          { path: '400', Component: Error400 },
+          { path: '*', Component: Error404 },
           { path: 'game', Component: GameStartPage },
           {
             Component: GuestRoute,
