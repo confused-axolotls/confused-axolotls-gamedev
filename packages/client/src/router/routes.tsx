@@ -10,6 +10,7 @@ import { SignUpPage } from '@/pages/SignUpPage'
 import { UserProfilePage } from '@/pages/UserProfilePage/UserProfilePage'
 import { GameStartPage } from '@/pages/GameStartPage'
 import { Error400 } from '@/pages/Error400'
+import { Error404 } from '@/pages/Error404'
 // Логика + store
 import { RootState, useDispatch, useSelector } from '@/store'
 import { fetchUserThunk } from '@/slices/userSlice'
@@ -54,6 +55,7 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, Component: MainPage },
           { path: '400', Component: Error400 },
+          { path: '*', Component: Error404 },
           { path: 'game', Component: GameStartPage },
           {
             Component: GuestRoute,
