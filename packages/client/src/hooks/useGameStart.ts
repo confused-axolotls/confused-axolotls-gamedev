@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const INITIAL_SECONDS = 3
 
@@ -9,6 +10,7 @@ const formatSeconds = (totalSeconds: number) => {
 }
 
 export const useGameStart = () => {
+  const navigate = useNavigate()
   const [secondsLeft, setSecondsLeft] = useState(INITIAL_SECONDS)
   const [isCounting, setIsCounting] = useState(false)
   const [isStarted, setIsStarted] = useState(false)
@@ -19,6 +21,7 @@ export const useGameStart = () => {
     if (secondsLeft <= 0) {
       setIsCounting(false)
       setIsStarted(true)
+      navigate('/game-playground')
       return
     }
 

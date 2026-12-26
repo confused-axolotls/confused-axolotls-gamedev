@@ -19,13 +19,17 @@ import ProfileImg from '@/assets/icons/profile.svg'
 interface UserInfoCardProps {
   profile: UserProfile
   state: RequestState
+  isLoggingOut: boolean
   onUpdateAvatar: (file: File) => Promise<void>
+  onLogout: () => void
 }
 
 export const UserInfoCard = ({
   profile,
   state,
+  isLoggingOut,
   onUpdateAvatar,
+  onLogout,
 }: UserInfoCardProps) => {
   const isLoading = state.status === 'loading'
 
@@ -111,6 +115,10 @@ export const UserInfoCard = ({
           />
         </Tooltip>
       </div>
+
+      <Button danger type="primary" loading={isLoggingOut} onClick={onLogout}>
+        Выйти
+      </Button>
     </section>
   )
 }

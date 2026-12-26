@@ -41,5 +41,5 @@ test('Отображает заголовок и кнопку игры на гл
       name: 'Твоя следующая игровая сессия',
     })
   ).toBeDefined()
-  expect(await screen.findByRole('button', { name: /^Играть$/ })).toBeDefined()
+  expect(await screen.findByRole('link', { name: /^Играть$/ })).toBeDefined()
 })
