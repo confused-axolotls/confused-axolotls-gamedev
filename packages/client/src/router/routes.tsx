@@ -6,6 +6,7 @@ import { MainPage } from '@/pages/MainPage'
 import { SignInPage } from '@/pages/SignInPage'
 import { SignUpPage } from '@/pages/SignUpPage'
 import { UserProfilePage } from '@/pages/UserProfilePage/UserProfilePage'
+import { GameStartPage } from '@/pages/GameStartPage'
 import { RootState, useDispatch, useSelector } from '@/store'
 import { fetchUserThunk } from '@/slices/userSlice'
 import { ProtectedRoute } from './ProtectedRoute'
@@ -49,6 +50,7 @@ export const routes: RouteObject[] = [
         Component: DefaultLayout,
         children: [
           { index: true, Component: MainPage },
+          { path: 'game', Component: GameStartPage },
           {
             Component: GuestRoute,
             children: [

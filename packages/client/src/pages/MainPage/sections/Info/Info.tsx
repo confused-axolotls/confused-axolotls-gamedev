@@ -1,11 +1,10 @@
+import { useNavigate } from 'react-router-dom'
 import { Button } from 'antd'
 import classes from './Info.module.scss'
 import LogoIcon from '@/assets/icons/logo.svg'
-import { useNavigate } from 'react-router-dom'
 
 export const Info = () => {
   const navigate = useNavigate()
-
   return (
     <section className={classes.info}>
       <div className={classes.text}>
