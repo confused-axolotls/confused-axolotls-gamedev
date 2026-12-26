@@ -50,7 +50,6 @@ export const routes: RouteObject[] = [
         Component: DefaultLayout,
         children: [
           { index: true, Component: MainPage },
-          { path: 'game', Component: GameStartPage },
           {
             Component: GuestRoute,
             children: [
@@ -60,7 +59,10 @@ export const routes: RouteObject[] = [
           },
           {
             Component: ProtectedRoute,
-            children: [{ path: 'profile', Component: UserProfilePage }],
+            children: [
+              { path: 'profile', Component: UserProfilePage },
+              { path: 'game', Component: GameStartPage },
+            ],
           },
         ],
       },
@@ -68,7 +70,7 @@ export const routes: RouteObject[] = [
         Component: ProtectedRoute,
         children: [
           {
-            path: 'game',
+            path: 'game-playground',
             Component: GamePage,
           },
         ],
