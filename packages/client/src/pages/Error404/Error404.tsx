@@ -1,19 +1,17 @@
-import { useNavigate } from 'react-router-dom'
-import { Button } from 'antd'
+import { Link } from 'react-router-dom'
+import classes from './Error404.module.scss'
 import { ErrorLayout } from '@/layouts/ErrorLayout'
 
 export const Error404 = () => {
-  const navigate = useNavigate()
-
   return (
     <ErrorLayout
       subTitle="Ошибка 404"
       title="Страница не найдена"
       description="Возможно, ссылка устарела или страница была перемещена.">
       <div>
-        <Button type="primary" size="large" onClick={() => navigate('/')}>
+        <Link className={classes.link} to="/">
           На главную
-        </Button>
+        </Link>
       </div>
     </ErrorLayout>
   )
