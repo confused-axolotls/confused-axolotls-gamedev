@@ -15,12 +15,14 @@
 
   &__content {
     flex: 1;
+    display: flex;
     background-color: var(--color-bg);
   }
 
   &__container {
     width: 100%;
+    min-height: 100%;
     max-width: 1184px;
-    margin: auto;
+    margin: 0 auto;
   }
 }
