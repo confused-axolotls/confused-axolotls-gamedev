@@ -1,0 +1,1 @@
+export { ForumNewTopicPage } from './ForumNewTopicPage'
