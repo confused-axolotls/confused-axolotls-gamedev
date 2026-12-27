@@ -12,6 +12,7 @@ import { RootState, useDispatch, useSelector } from '@/store'
 import { fetchUserThunk } from '@/slices/userSlice'
 import { ProtectedRoute } from './ProtectedRoute'
 import { GuestRoute } from './GuestRoute'
+import { GamePage } from '@/pages/GamePage'
 
 const AuthInitializer = () => {
   const dispatch = useDispatch()
@@ -50,8 +51,6 @@ export const routes: RouteObject[] = [
         Component: DefaultLayout,
         children: [
           { index: true, Component: MainPage },
-          { path: 'game/start', Component: GameStartPage },
-          { path: 'game/end', Component: GameEndPage },
           {
             Component: GuestRoute,
             children: [
@@ -61,7 +60,20 @@ export const routes: RouteObject[] = [
           },
           {
             Component: ProtectedRoute,
-            children: [{ path: 'profile', Component: UserProfilePage }],
+            children: [
+              { path: 'profile', Component: UserProfilePage },
+              { path: 'game/start', Component: GameStartPage },
+              { path: 'game/end', Component: GameEndPage },
+            ],
+          },
+        ],
+      },
+      {
+        Component: ProtectedRoute,
+        children: [
+          {
+            path: 'game-playground',
+            Component: GamePage,
           },
         ],
       },
