@@ -11,6 +11,7 @@ import { UserProfilePage } from '@/pages/UserProfilePage/UserProfilePage'
 import { GameStartPage } from '@/pages/GameStartPage'
 import { Error400 } from '@/pages/Error400'
 import { Error404 } from '@/pages/Error404'
+import { Error500 } from '@/pages/Error500'
 // Логика + store
 import { RootState, useDispatch, useSelector } from '@/store'
 import { fetchUserThunk } from '@/slices/userSlice'
@@ -57,6 +58,7 @@ export const routes: RouteObject[] = [
           { index: true, Component: MainPage },
           { path: '400', Component: Error400 },
           { path: '*', Component: Error404 },
+          { path: '500', Component: Error500 },
           {
             Component: GuestRoute,
             children: [
