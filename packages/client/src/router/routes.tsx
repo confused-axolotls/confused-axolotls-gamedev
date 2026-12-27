@@ -17,6 +17,12 @@ import { fetchUserThunk } from '@/slices/userSlice'
 import { ProtectedRoute } from './ProtectedRoute'
 import { GuestRoute } from './GuestRoute'
 import { GamePage } from '@/pages/GamePage'
+import {
+  ForumLayout,
+  ForumNewTopicPage,
+  ForumTopicPage,
+  ForumTopicsPage,
+} from '@/pages/Forum'
 
 const AuthInitializer = () => {
   const dispatch = useDispatch()
@@ -56,7 +62,6 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, Component: MainPage },
           { path: '400', Component: Error400 },
-          { path: '*', Component: Error404 },
           {
             Component: GuestRoute,
             children: [
@@ -69,8 +74,18 @@ export const routes: RouteObject[] = [
             children: [
               { path: 'profile', Component: UserProfilePage },
               { path: 'game', Component: GameStartPage },
+              {
+                path: 'forum',
+                Component: ForumLayout,
+                children: [
+                  { index: true, Component: ForumTopicsPage },
+                  { path: 'new', Component: ForumNewTopicPage },
+                  { path: ':topicId', Component: ForumTopicPage },
+                ],
+              },
             ],
           },
+          { path: '*', Component: Error404 },
         ],
       },
       {
