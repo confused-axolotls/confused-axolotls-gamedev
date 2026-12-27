@@ -46,7 +46,11 @@
   }
 
   &__register {
+    display: block;
     margin-top: 8px;
+    color: var(--color-primary);
+    font-size: 14px;
+    text-align: center;
   }
 }
 

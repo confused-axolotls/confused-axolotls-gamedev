@@ -6,10 +6,12 @@ import { MainPage } from '@/pages/MainPage'
 import { SignInPage } from '@/pages/SignInPage'
 import { SignUpPage } from '@/pages/SignUpPage'
 import { UserProfilePage } from '@/pages/UserProfilePage/UserProfilePage'
+import { GameStartPage } from '@/pages/GameStartPage'
 import { RootState, useDispatch, useSelector } from '@/store'
 import { fetchUserThunk } from '@/slices/userSlice'
 import { ProtectedRoute } from './ProtectedRoute'
 import { GuestRoute } from './GuestRoute'
+import { GamePage } from '@/pages/GamePage'
 
 const AuthInitializer = () => {
   const dispatch = useDispatch()
@@ -57,7 +59,19 @@ export const routes: RouteObject[] = [
           },
           {
             Component: ProtectedRoute,
-            children: [{ path: 'profile', Component: UserProfilePage }],
+            children: [
+              { path: 'profile', Component: UserProfilePage },
+              { path: 'game', Component: GameStartPage },
+            ],
+          },
+        ],
+      },
+      {
+        Component: ProtectedRoute,
+        children: [
+          {
+            path: 'game-playground',
+            Component: GamePage,
           },
         ],
       },

@@ -2,9 +2,10 @@ import { Alert, Button, Divider, Form, Input } from 'antd'
 import { useSignIn } from '@/hooks/useSignIn'
 import { antdValidator } from '@/utils/validation'
 import classes from './SignInPage.module.scss'
+import { Link } from 'react-router-dom'
 
 export const SignInPage = () => {
-  const { isLoading, error, handleFinish, goToSignUp } = useSignIn()
+  const { isLoading, error, handleFinish } = useSignIn()
 
   return (
     <main className={classes.signIn}>
@@ -63,14 +64,9 @@ export const SignInPage = () => {
             Войти через Яндекс
           </Button>
 
-          <Button
-            className={classes.card__register}
-            type="link"
-            htmlType="button"
-            onClick={goToSignUp}
-            block>
+          <Link className={classes.card__register} to="/sign-up">
             Создать аккаунт
-          </Button>
+          </Link>
         </Form>
       </section>
     </main>

@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { useDispatch, useSelector } from '@/store'
+import { logoutThunk } from '@/slices/userSlice'
 import { userApi, PasswordData, UserResponse } from '@/api/userAPI'
 import { authApi } from '@/api/authApi'
 import { getAvatarUrl } from '@/api/http'
@@ -37,6 +39,8 @@ const mapUserToProfile = (user: UserResponse): UserProfile => {
 }
 
 export const useProfile = () => {
+  const dispatch = useDispatch()
+  const isLoggingOut = useSelector(state => state.user.isLoading)
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [profileState, setProfileState] = useState<RequestState>({
     status: 'loading',
@@ -117,12 +121,16 @@ export const useProfile = () => {
     }
   }
 
+  const logout = () => dispatch(logoutThunk()).unwrap()
+
   return {
     profile,
     profileState,
     avatarState,
     passwordState,
+    isLoggingOut,
     updateAvatar,
     updatePassword,
+    logout,
   }
 }
