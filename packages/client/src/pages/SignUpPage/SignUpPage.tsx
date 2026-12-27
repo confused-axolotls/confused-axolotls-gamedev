@@ -1,12 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Alert, Button, Form, Input } from 'antd'
 import { useSignUp } from '@/hooks/useSignUp'
+import { antdValidator } from '@/utils/validation'
 import classes from './SignUpPage.module.scss'
-
-const requiredNoSpaces = (message: string) => [
-  { required: true, message },
-  { whitespace: true, message: 'Поле не может состоять из пробелов' },
-]
 
 export const SignUpPage = () => {
   const {
@@ -30,66 +26,40 @@ export const SignUpPage = () => {
           layout="vertical"
           requiredMark={false}
           colon={false}
+          validateTrigger={['onBlur', 'onFocus']}
           onFinish={handleFinish}>
           <Form.Item
             label="Имя"
             name="first_name"
-            rules={[
-              ...requiredNoSpaces('Введите имя'),
-              {
-                pattern: /^[A-ZА-ЯЁ][a-zа-яёA-ZА-ЯЁ-]*$/,
-                message: 'С заглавной буквы, без пробелов и цифр',
-              },
-            ]}>
+            rules={[{ validator: antdValidator('first_name') }]}>
             <Input placeholder="Иван" autoComplete="given-name" />
           </Form.Item>
 
           <Form.Item
             label="Фамилия"
             name="second_name"
-            rules={[
-              ...requiredNoSpaces('Введите фамилию'),
-              {
-                pattern: /^[A-ZА-ЯЁ][a-zа-яёA-ZА-ЯЁ-]*$/,
-                message: 'С заглавной буквы, без пробелов и цифр',
-              },
-            ]}>
+            rules={[{ validator: antdValidator('second_name') }]}>
             <Input placeholder="Иванов" autoComplete="family-name" />
           </Form.Item>
 
           <Form.Item
             label="Логин"
             name="login"
-            rules={[
-              ...requiredNoSpaces('Введите логин'),
-              {
-                pattern: /^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{3,20}$/,
-                message: 'От 3 до 20 символов, латиница',
-              },
-            ]}>
+            rules={[{ validator: antdValidator('login') }]}>
             <Input placeholder="nord_7" autoComplete="username" />
           </Form.Item>
 
           <Form.Item
             label="Email"
             name="email"
-            rules={[
-              ...requiredNoSpaces('Введите email'),
-              { type: 'email', message: 'Некорректный email' },
-            ]}>
+            rules={[{ validator: antdValidator('email') }]}>
             <Input placeholder="name@example.com" autoComplete="email" />
           </Form.Item>
 
           <Form.Item
             label="Пароль"
             name="password"
-            rules={[
-              ...requiredNoSpaces('Введите пароль'),
-              {
-                pattern: /^(?=.*[A-Z])(?=.*\d).{8,40}$/,
-                message: 'От 8 символов, заглавная буква и цифра',
-              },
-            ]}>
+            rules={[{ validator: antdValidator('password') }]}>
             <Input.Password
               placeholder="Например, Secret123"
               autoComplete="new-password"
@@ -99,13 +69,7 @@ export const SignUpPage = () => {
           <Form.Item
             label="Телефон"
             name="phone"
-            rules={[
-              ...requiredNoSpaces('Введите телефон'),
-              {
-                pattern: /^\+?\d{10,15}$/,
-                message: 'От 10 до 15 цифр, можно с +',
-              },
-            ]}>
+            rules={[{ validator: antdValidator('phone') }]}>
             <Input placeholder="+79991234567" autoComplete="tel" />
           </Form.Item>
 

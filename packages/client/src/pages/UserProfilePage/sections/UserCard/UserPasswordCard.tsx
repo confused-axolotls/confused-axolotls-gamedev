@@ -1,6 +1,7 @@
 import { Button, Form, Input } from 'antd'
 import { PasswordData } from '@/api/userAPI'
 import { RequestState } from '@/hooks/useProfile'
+import { antdValidator } from '@/utils/validation'
 import classes from '../../UserProfilePage.module.scss'
 
 interface PasswordFormValues {
@@ -46,7 +47,8 @@ export const UserPasswordCard = ({
           label={
             <span className={classes.passwordCard__label}>Текущий пароль</span>
           }
-          rules={[{ required: true, message: 'Введите текущий пароль' }]}>
+          validateTrigger={['onBlur', 'onFocus']}
+          rules={[{ validator: antdValidator('oldPassword') }]}>
           <Input.Password
             id="user-current-password"
             placeholder="Введите пароль"
@@ -59,10 +61,8 @@ export const UserPasswordCard = ({
           label={
             <span className={classes.passwordCard__label}>Новый пароль</span>
           }
-          rules={[
-            { required: true, message: 'Введите новый пароль' },
-            { min: 8, message: 'Минимум 8 символов' },
-          ]}>
+          validateTrigger={['onBlur', 'onFocus']}
+          rules={[{ validator: antdValidator('newPassword') }]}>
           <Input.Password
             id="user-new-password"
             placeholder="Минимум 8 символов"

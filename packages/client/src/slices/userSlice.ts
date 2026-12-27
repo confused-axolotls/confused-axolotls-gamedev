@@ -46,6 +46,19 @@ export const signInThunk = createAsyncThunk(
   }
 )
 
+export const logoutThunk = createAsyncThunk(
+  'user/logoutThunk',
+  async (_, { rejectWithValue }) => {
+    try {
+      await authApi.resetSession()
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : 'Ошибка завершения сессии'
+      )
+    }
+  }
+)
+
 export const userSlice = createSlice({
   name: 'user',
   initialState,
@@ -84,6 +97,19 @@ export const userSlice = createSlice({
         state.isLoading = false
         state.error =
           typeof payload === 'string' ? payload : 'Неверный логин или пароль'
+      })
+      .addCase(logoutThunk.pending, state => {
+        state.isLoading = true
+        state.error = null
+      })
+      .addCase(logoutThunk.fulfilled, state => {
+        state.data = null
+        state.isLoading = false
+      })
+      .addCase(logoutThunk.rejected, (state, { payload }) => {
+        state.isLoading = false
+        state.error =
+          typeof payload === 'string' ? payload : 'Не удалось завершить сессию'
       })
   },
 })
